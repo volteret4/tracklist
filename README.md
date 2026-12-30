@@ -2,6 +2,8 @@
 
 Identifica el tracklist de un mix/set de DJ a partir de un enlace de YouTube:
 
+**[Instalación](#instalación)** · **[Uso](#uso)** · [Documentación](https://volteret4.github.io/docs/proyectos/tracklist/)
+
 1. Descarga el audio temporalmente con `yt-dlp` (se borra al terminar el análisis).
 2. Recorre el audio a tramos (cada `TRACKLIST_STEP_SECONDS`, 45s por defecto) y
    reconoce cada tramo con `shazamio`.
@@ -17,6 +19,30 @@ Mientras un análisis está en curso, su progreso vive en memoria (`JOBS` en
 `app.py`) — si el contenedor se reinicia a mitad de un análisis se pierde ese
 análisis en curso, pero el historial ya guardado en `tracklist.db` no se ve
 afectado.
+
+## Instalación
+
+Necesitas Docker.
+
+```bash
+git clone https://github.com/volteret4/tracklist.git && cd tracklist && cp .env.example .env
+```
+
+```bash
+touch tracklist.db
+```
+
+```bash
+docker build -t tracklist .
+```
+
+```bash
+docker run -d --name tracklist --restart unless-stopped --env-file .env -v "$PWD/tracklist.db:/app/tracklist.db" -p 5000:5000 tracklist
+```
+
+## Uso
+
+Abre <http://localhost:5000>, pega el enlace de YouTube de un mix y espera: los temas van saliendo según se reconocen. Al terminar queda guardado en **Historial**.
 
 ## Cookies (bloqueo anti-bot de YouTube)
 
